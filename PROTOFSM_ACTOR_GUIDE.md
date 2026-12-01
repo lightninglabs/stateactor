@@ -856,7 +856,7 @@ type OutStore interface {
 
 ## Example: See It In Action
 
-Check `baselib/example/` for a complete document approval workflow:
+Check `example/` for a complete document approval workflow:
 - `example_protofsm.go` - FSM states and events
 - `example_actors.go` - ReviewService and NotificationService actors
 - `example_test.go` - Integration test with actor system

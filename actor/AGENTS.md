@@ -1,4 +1,4 @@
-# baselib/actor
+# actor
 
 ## Purpose
 
@@ -183,7 +183,7 @@ crash-safe at-least-once delivery with exactly-once deduplication.
 ## Relationships
 
 - **Depends on**: `lnd/tlv` (message serialization), `lnd/fn/v2` (Result/Option/Either types), `lnd/clock` (testable time), `build` (logger-from-context helper).
-- **Depended on by**: All domain actors (`round`, `vtxo`, `oor`, `wallet`, `serverconn`, `timeout`), `baselib/protofsm` (FSM-to-actor bridge), `db/actordelivery` (persistence implementation).
+- **Depended on by**: `protofsm` (FSM-to-actor bridge) and consumer domain actors. Consumers supply the `DeliveryStore` persistence (wavelength: `db/actordelivery`).
 
 ## Invariants
 
@@ -414,7 +414,6 @@ crash-safe at-least-once delivery with exactly-once deduplication.
 
 ## Deep Docs
 
-- [baselib/CLAUDE.md](../CLAUDE.md) — Parent baselib package overview.
-- [docs/durable_actor_architecture.md](../../docs/durable_actor_architecture.md) — Durable actor internals.
-- [docs/durable_actor_quickstart.md](../../docs/durable_actor_quickstart.md) — TLVMessage, ActorBehavior, migration checklist.
-- [ARCHITECTURE.md](../../ARCHITECTURE.md) — System-wide package map.
+- [CLAUDE.md](../CLAUDE.md) — Module overview.
+- [docs/durable_actor_architecture.md](../docs/durable_actor_architecture.md) — Durable actor internals.
+- [docs/durable_actor_quickstart.md](../docs/durable_actor_quickstart.md) — TLVMessage, ActorBehavior, migration checklist.

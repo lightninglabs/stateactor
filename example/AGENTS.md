@@ -1,9 +1,9 @@
-# baselib/example
+# example
 
 ## Purpose
 
-Runnable example demonstrating how to wire a `baselib/protofsm` state machine
-with `baselib/actor` services into an end-to-end async workflow. Intended as a
+Runnable example demonstrating how to wire a `protofsm` state machine
+with `actor` services into an end-to-end async workflow. Intended as a
 reference and learning aid; not used by production code.
 
 ## Key Types
@@ -25,8 +25,8 @@ reference and learning aid; not used by production code.
 
 ## Relationships
 
-- **Depends on**: `baselib/actor` (ActorSystem, ServiceKey, TellOnlyRef),
-  `baselib/protofsm` (FSM engine, TellRefEnv).
+- **Depends on**: `actor` (ActorSystem, ServiceKey, TellOnlyRef),
+  `protofsm` (FSM engine, TellRefEnv).
 - **Depended on by**: nothing (example/test only).
 
 ## Invariants
@@ -38,6 +38,5 @@ reference and learning aid; not used by production code.
 
 ## Deep Docs
 
-- [baselib/actor/CLAUDE.md](../actor/CLAUDE.md) — Actor system overview.
-- [baselib/protofsm/CLAUDE.md](../protofsm/CLAUDE.md) — FSM engine.
-- [ARCHITECTURE.md](../../ARCHITECTURE.md) — System-wide package map.
+- [actor/CLAUDE.md](../actor/CLAUDE.md) — Actor system overview.
+- [protofsm/CLAUDE.md](../protofsm/CLAUDE.md) — FSM engine.

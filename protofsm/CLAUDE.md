@@ -1,4 +1,4 @@
-# baselib/protofsm
+# protofsm
 
 ## Purpose
 
@@ -16,7 +16,7 @@ transition's outbox events.
   actor turn; it starts no worker or outgoing-message dispatcher.
 - `StateMachine[E, O, Env]` — Non-actor FSM runner (for testing or embedded use).
 - `StateMachineCfg[E, O, Env]` — Configuration for state machines (initial state, environment, transition table).
-- `ActorStateMachine[E, O, Env]` — FSM wrapped as an actor behavior for use with `baselib/actor`.
+- `ActorStateMachine[E, O, Env]` — FSM wrapped as an actor behavior for use with `actor`.
 - `EmittedEvent[E, O]` — Internal events (recursive, routed back into the
   FSM) plus outbox events (dispatched externally), emitted by a transition.
 - `StateTransition[E, O, Env]` — Single transition result: next state plus an
@@ -30,8 +30,8 @@ transition's outbox events.
 
 ## Relationships
 
-- **Depends on**: `baselib/actor` (actor integration, ServiceKey, Message).
-- **Depended on by**: `round` (round FSM), `vtxo` (VTXO lifecycle FSM), `oor` (OOR transfer FSM).
+- **Depends on**: `actor` (actor integration, ServiceKey, Message).
+- **Depended on by**: consumer state machines (for example wavelength's round, VTXO and OOR FSMs).
 
 ## Invariants
 
@@ -45,7 +45,7 @@ transition's outbox events.
   dispatching any outbox events for that turn (prevents dispatching a side
   effect for a transition the FSM hasn't "moved into" yet). Protofsm itself
   has no persistence layer; durability, if any, comes from the surrounding
-  `DurableActor`/`baselib/actor` wiring, not from this package.
+  `DurableActor`/`actor` wiring, not from this package.
 - `TransitionTable` is a declarative, introspectable description of valid
   (State, Event) transitions used for documentation/rendering
   (`RenderMarkdown`) and test validation; it is not compiler-enforced and
@@ -69,5 +69,4 @@ transition's outbox events.
 
 ## Deep Docs
 
-- [baselib/CLAUDE.md](../CLAUDE.md) — Parent baselib package overview.
-- [ARCHITECTURE.md](../../ARCHITECTURE.md) — System-wide package map.
+- [CLAUDE.md](../CLAUDE.md) — Module overview.
