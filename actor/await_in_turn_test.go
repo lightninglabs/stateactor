@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/btcsuite/btclog/v2"
-	"github.com/lightninglabs/wavelength/build"
+	"github.com/lightninglabs/stateactor/logctx"
 	"github.com/lightningnetwork/lnd/fn/v2"
 	"github.com/stretchr/testify/require"
 )
@@ -101,7 +101,7 @@ func TestAwaitInTurnWarnReportsBehaviorSite(t *testing.T) {
 	log := btclog.NewSLogger(btclog.NewDefaultHandler(&buf))
 	log.SetLevel(btclog.LevelInfo)
 
-	ctx := build.ContextWithLogger(context.Background(), log)
+	ctx := logctx.ContextWithLogger(context.Background(), log)
 	turnCtx, end := WithTurnForTest(ctx, "site-actor")
 	defer end()
 

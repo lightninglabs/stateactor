@@ -8,7 +8,7 @@ import (
 	"sync"
 
 	"github.com/btcsuite/btclog/v2"
-	"github.com/lightninglabs/wavelength/build"
+	"github.com/lightninglabs/stateactor/logctx"
 	"github.com/lightningnetwork/lnd/fn/v2"
 )
 
@@ -75,7 +75,7 @@ func NewActorSystem() *ActorSystem {
 
 // NewActorSystemWithConfig creates a new actor system with custom configuration
 func NewActorSystemWithConfig(config SystemConfig) *ActorSystem {
-	baseCtx := build.ContextWithLogger(
+	baseCtx := logctx.ContextWithLogger(
 		context.Background(), config.Log.UnwrapOr(btclog.Disabled),
 	)
 	ctx, cancel := context.WithCancel(baseCtx)

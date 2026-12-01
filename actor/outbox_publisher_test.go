@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/btcsuite/btclog/v2"
-	"github.com/lightninglabs/wavelength/build"
+	"github.com/lightninglabs/stateactor/logctx"
 	"github.com/lightningnetwork/lnd/fn/v2"
 	"github.com/lightningnetwork/lnd/tlv"
 	"github.com/stretchr/testify/require"
@@ -305,7 +305,7 @@ func TestOutboxPublisherLogsExecTxFailure(t *testing.T) {
 	handler := btclog.NewDefaultHandler(&logBuf)
 	log := btclog.NewSLogger(handler.SubSystem("TEST"))
 	log.SetLevel(btclog.LevelWarn)
-	publisher.ctx = build.ContextWithLogger(publisher.ctx, log)
+	publisher.ctx = logctx.ContextWithLogger(publisher.ctx, log)
 
 	publisher.PublishPending()
 

@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/btcsuite/btclog/v2"
-	"github.com/lightninglabs/wavelength/build"
+	"github.com/lightninglabs/stateactor/logctx"
 	"github.com/lightningnetwork/lnd/fn/v2"
 	"github.com/stretchr/testify/require"
 )
@@ -512,7 +512,7 @@ func TestAskThenLogsLostDelivery(t *testing.T) {
 				btclog.NewDefaultHandler(&sink),
 			)
 			log.SetLevel(btclog.LevelDebug)
-			ctx := build.ContextWithLogger(
+			ctx := logctx.ContextWithLogger(
 				context.Background(), log,
 			)
 

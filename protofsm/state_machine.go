@@ -3,14 +3,14 @@ package protofsm
 import (
 	"context"
 	"fmt"
+	"github.com/davecgh/go-spew/spew"
 	"sync"
 	"sync/atomic"
 	"time"
 
 	"github.com/btcsuite/btclog/v2"
-	"github.com/lightninglabs/wavelength/baselib/actor"
+	"github.com/lightninglabs/stateactor/actor"
 	"github.com/lightningnetwork/lnd/fn/v2"
-	"github.com/lightningnetwork/lnd/lnutils"
 )
 
 const (
@@ -493,7 +493,7 @@ func (s *StateMachine[InternalEvent, OutboxEvent, Env]) applyEvents(
 			)
 			s.log.TraceS(
 				ctx, "Processing event payload", "event",
-				lnutils.SpewLogClosure(event),
+				newSpewClosure(event),
 			)
 
 			// Apply the state transition function of the current
@@ -529,7 +529,7 @@ func (s *StateMachine[InternalEvent, OutboxEvent, Env]) applyEvents(
 					s.log.TraceS(
 						ctx, "Internal event payload",
 						"event",
-						lnutils.SpewLogClosure(inEvent),
+						newSpewClosure(inEvent),
 					)
 
 					eventQueue.Enqueue(inEvent)
@@ -694,4 +694,20 @@ func (f driverFuture[T]) Await(ctx context.Context) fn.Result[T] {
 	})
 
 	return <-res
+}
+
+// spewClosure defers a spew dump of a value until the logger formats it, so
+// the dump is skipped when the log level is disabled.
+type spewClosure func() string
+
+// String renders the deferred dump.
+func (c spewClosure) String() string {
+	return c()
+}
+
+// newSpewClosure returns a lazily evaluated spew dump of a.
+func newSpewClosure(a any) spewClosure {
+	return func() string {
+		return spew.Sdump(a)
+	}
 }

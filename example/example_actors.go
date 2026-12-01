@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/lightninglabs/wavelength/baselib/actor"
-	"github.com/lightninglabs/wavelength/baselib/protofsm"
+	"github.com/lightninglabs/stateactor/actor"
+	"github.com/lightninglabs/stateactor/protofsm"
 	"github.com/lightningnetwork/lnd/fn/v2"
 )
 

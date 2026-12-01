@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/btcsuite/btclog/v2"
-	"github.com/lightninglabs/wavelength/build"
+	"github.com/lightninglabs/stateactor/logctx"
 	"github.com/lightningnetwork/lnd/clock"
 	"github.com/lightningnetwork/lnd/fn/v2"
 )
@@ -387,7 +387,7 @@ func NewDurableActor[M TLVMessage, R any](
 	cfg DurableActorConfig[M, R],
 ) fn.Result[*DurableActor[M, R]] {
 
-	baseCtx := build.ContextWithLogger(
+	baseCtx := logctx.ContextWithLogger(
 		context.Background(), cfg.Log.UnwrapOr(btclog.Disabled),
 	)
 	ctx, cancel := context.WithCancel(baseCtx)
