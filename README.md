@@ -44,5 +44,12 @@ its history at wavelength `bbe691e4`.
 ## Development
 
 ```
-go test -race ./...
+make unit-race
+make lint
 ```
+
+`make lint` runs gofmt, go vet and the `actorblock` analyzer. The analyzer
+lives in the separate `tools` module so that importing this library does not
+pull in `golang.org/x/tools`. It flags actor turns that can block, such as a
+`Future.Await` reachable from `Receive`. Known legacy sites are listed in
+`tools/actorblock_baseline.txt`, which may only shrink.

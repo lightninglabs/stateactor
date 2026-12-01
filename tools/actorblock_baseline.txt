@@ -1,0 +1,11 @@
+# Baseline for the actorblock analyzer.
+#
+# Each line names a function that still contains blocking calls reachable
+# from an actor turn, as "<pkgpath.Func> await=<n> send=<n> # <reason>", with
+# the number of direct sites per kind. Entries are sorted. The analyzer fails
+# on any site beyond these counts, and the standalone driver fails on any
+# entry or count that no longer matches, so this file can only shrink: delete
+# a line or lower a count when sites are fixed, and never add or raise one
+# for a new site, fix the site or exempt it with a reasoned directive.
+#
+github.com/lightninglabs/stateactor/protofsm.StateMachine.Receive await=1 # legacy Await in a turn, migrate to AskThen or DetachAskPromise

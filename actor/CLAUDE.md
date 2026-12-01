@@ -267,8 +267,9 @@ crash-safe at-least-once delivery with exactly-once deduplication.
   the caller and the wait is not on another actor's mailbox; and
   `AllowAwaitInTurn` marks a single reviewed wait.
 - **`actorblock` enforces the two turn rules statically.** The analyzer in
-  `tools/linters/actorblock` (run by `make lint` through `custom-gcl`, and by
-  `make actorblock-check`) walks statically resolved calls from every
+  `tools/actorblock` (a separate `tools` module, run by `make actorblock-check`
+  and in CI over this module; consumers such as wavelength run it over their
+  own code) walks statically resolved calls from every
   `Receive`, from functions given to `NewFunctionBehavior`, and from protofsm
   `State.ProcessEvent` and outbox `Dispatch` methods, across helpers
   and packages, and reports (a) a reachable `Future.Await` and (b) a `Tell` or
@@ -277,7 +278,7 @@ crash-safe at-least-once delivery with exactly-once deduplication.
   `AskThen`, `DetachAskPromise`, or the turn context, or exempt a safe site
   with `//actor:allow-await <reason>` / `//actor:allow-send <reason>` on the
   call line or the line above (the reason is mandatory). Legacy sites live in
-  `tools/linters/actorblock_baseline.txt`, which can only shrink. It does not
+  `tools/actorblock_baseline.txt`, which can only shrink. It does not
   follow interface dispatch, function values, or reflection, and it ignores
   `go` statements and callbacks given to `OnComplete`, `ThenApply` and
   `AskThen`, so a clean run is not proof that no turn can block. The runtime
