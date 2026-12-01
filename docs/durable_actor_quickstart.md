@@ -228,7 +228,7 @@ stable across restarts.
 1. Call `DefaultDurableActorConfig(id, behavior, store, codec)` with:
    - `id`: Unique identifier for this actor (used as `mailbox_id` in the database)
    - `behavior`: Your `ActorBehavior` implementation
-   - `store`: A `DeliveryStore` instance (e.g. from the `db/actordelivery` package)
+   - `store`: A `DeliveryStore` instance (provided by your product, for example wavelength's `db/actordelivery`)
    - `codec`: Your `MessageCodec` with all message types registered
 2. Call `NewDurableActor(cfg)` to create the actor - it returns a
    `fn.Result[*DurableActor[M, R]]`, so unwrap it with `.Unpack()`
@@ -763,6 +763,6 @@ type TLVMessage interface {
 ## See Also
 
 - [Durable Actor Architecture](durable_actor_architecture.md) - Detailed concepts
-- [Actor Delivery Store Schema](../db/actor_delivery_store.md) - Database tables
+- [Actor Delivery Store Schema](https://github.com/lightninglabs/wavelength/blob/main/db/actor_delivery_store.md) - Wavelength's reference database tables
 - `actor/` - Source code
 - `actor/*_test.go` - Test examples

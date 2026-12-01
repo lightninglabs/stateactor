@@ -1,4 +1,4 @@
-package baselib_test
+package example_test
 
 import (
 	"context"

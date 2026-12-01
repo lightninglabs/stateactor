@@ -528,8 +528,9 @@ delegates message handling to your `ActorBehavior` implementation.
 handles serialization via `MessageCodec` and yields `Delivery` objects that wrap
 messages with lease operations.
 
-**Persistence Layer**: `DeliveryStore` is the interface; `actordelivery.Store`
-is the SQLite implementation. For transactional FSM updates, use
+**Persistence Layer**: `DeliveryStore` is the interface. This module ships no
+implementation; the consuming product provides one (wavelength's is
+`actordelivery.Store`, a SQLite and PostgreSQL store). For transactional FSM updates, use
 `TxAwareActorDeliveryStore` which wraps message processing in a database
 transaction.
 
@@ -616,7 +617,7 @@ flowchart TB
 | `DurableMailbox` | Message queue interface, lease-based iteration, priority ordering |
 | `Delivery` | Message wrapper with lease operations (Ack/Nack/Extend) |
 | `DeliveryStore` | Persistence interface for all mailbox operations |
-| `actordelivery.Store` | SQLite implementation of DeliveryStore |
+| `actordelivery.Store` | Wavelength's SQL implementation of DeliveryStore (not in this module) |
 | `TxAwareActorDeliveryStore` | Adds transaction support for atomic FSM updates |
 | `OutboxPublisher` | Background service draining outbox, delivering to targets |
 | `MessageCodec` | TLV serialization/deserialization with type dispatch |
